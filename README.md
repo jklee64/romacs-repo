@@ -5,7 +5,7 @@ Code and benchmark for the paper:
 > **Staleness-Aware Channel Selection with Conformal Abstention for Maritime IoT Networks**
 > Jongkwan Lee and Minwoo Lee
 > *Submitted to IEEE Internet of Things Journal.*
-> [Paper DOI: TBA] · [Benchmark on IEEE DataPort: TBA] · [Archived release: TBA (Zenodo/Code Ocean DOI)]
+> [Paper DOI: TBA] · [Benchmark on IEEE DataPort: TBA] · [Archived release: zenodo.21580891]
 
 RoMaCS formulates heterogeneous maritime channel selection (VHF-DSC, dPMR, AIS/VDES,
 LTE/5G, satellite, plus an explicit `no_channel` fallback) as multi-class classification
