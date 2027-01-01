@@ -66,7 +66,8 @@ def make_fig2(path):
         ax.set_ylabel(ylab)
         ax.grid(True, alpha=0.3)
         if m == "throughput_kbps":
-            ax.set_yscale("symlog")
+            ax.set_yscale("symlog", linthresh=1.0)
+            ax.set_ylim(bottom=0)
     axes.ravel()[0].legend(fontsize=7.5, loc="upper right", ncol=1, framealpha=0.9)
     fig.tight_layout()
     fig.savefig(path, dpi=200, bbox_inches="tight")

@@ -113,7 +113,7 @@ def make_fig3_v2(path):
     plt.xlabel("QoS missingness rate  $p$")
     plt.ylabel("macro-F1")
     plt.title("Robustness under increasing QoS missingness (mean $\\pm$ std, 8 seeds)")
-    plt.legend(fontsize=8, ncol=2)
+    plt.legend(fontsize=7.5, ncol=2, loc="lower left", framealpha=0.95)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig(path, dpi=150)

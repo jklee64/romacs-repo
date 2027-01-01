@@ -45,7 +45,7 @@ romacs/
 │   ├── feature_importance.py      # XGBoost gain-based importances by category
 │   ├── make_figures.py            # physical-model QoS-vs-distance figure
 │   ├── make_figures_v2.py         # degradation / staleness / abstention figures
-│   ├── fig1_redesign.py           # data-flow schematic (text-fit verified)
+│   ├── fig1_v3.py                 # data-flow schematic (text-fit + geometry verified)
 │   └── make_graphical_abstract.py
 ├── configs/tuned_configs.json     # selected hyperparameters (paper Appendix B)
 ├── scripts/reproduce_all.sh       # one-shot reproduction of every table and figure
@@ -99,7 +99,7 @@ outputs are deterministic up to library versions).
 | Feature importances (Fig. importance) | `feature_importance.py` | `results/feature_importance.csv` |
 | MAR robustness check (Fig. MAR) | `romacs_mar_check.py` | `results/mar_*.csv` |
 | Inference latency (Table "latency") | `latency_benchmark.py` | `results/latency.csv` |
-| All schematic/plot figures | `make_figures.py`, `make_figures_v2.py`, `fig1_redesign.py` | `figures/*.png` |
+| All schematic/plot figures | `make_figures.py`, `make_figures_v2.py`, `fig1_v3.py` | `figures/*.png` |
 | Hyperparameter search (Appendix B) | `romacs_tuning.py` | `configs/tuned_configs.json` |
 
 Or run everything in order:
@@ -128,6 +128,32 @@ All experiments run on a single commodity CPU core (no GPU). The full 8-seed
 missingness study completes in minutes; the staleness + abstention study likewise.
 Tested with Python 3.12, scikit-learn 1.8, imbalanced-learn 0.14, XGBoost 3.3,
 SciPy 1.17, Matplotlib 3.10.
+
+## Revision experiments (IEEE IoTJ, first revision)
+
+The first-revision study adds nine experiment scripts, all runnable from `src/` with the
+same protocol and seeds as the original pipeline:
+
+| Script | Study | Paper artifact |
+|---|---|---|
+| `e1_feature_ablation.py` | Feature-group ablation + mixed-rate training | Sec. VI-D, Table VI |
+| `e2_priority_mondrian.py` | Hierarchical class x priority conformal calibration, scheme comparison, end-to-end bounds | Sec. VI-F, Tables VIII-IX, Fig. 5 |
+| `e2_counts_variant.py` | Same as above, additionally logging raw event counts for Clopper-Pearson intervals | Sec. VI-F (counts) |
+| `e3_block_missingness.py` | Channel-level block missingness at matched effective rates | Sec. VI-L, Table XIII |
+| `e5_operational_metrics.py` | Constraint-violation / feasible-selection rates vs. true QoS | Sec. VI-H, Table XI |
+| `e6_missaware_baselines.py` | PolicyCondMean and MICE+XGBoost baselines | Table III, Sec. VI-B |
+| `e7_stats_upgrade.py` | Bootstrap CIs, effect sizes, Holm correction; rare-class precision/recall | Sec. VI-A/I, Table XII |
+| `e8_sensitivity.py` | Six perturbed-parameter worlds, in-world and transfer evaluation | Sec. VI-M, Table XIV |
+| `e9_e10_followup.py` | Availability-flag degradation (`e9`) and tuned uncertainty-aware adaptive policy (`e10`) | Table V; Table III |
+
+AgeAware-vs-NoAgeFeat statistics (Sec. VI-E) are computed by `e7_stats_upgrade.py stats`
+from `staleness_raw.csv`. Per-seed raw results for every study, the calibration-cell
+occupancy (`cal_cell_occupancy.csv`), and pooled event counts (`e2_counts_raw.csv`) ship
+in `results/results_v2/`.
+
+**Reproducibility note.** All reported numbers were generated with `xgboost==3.3.0`
+(pinned below); newer xgboost versions can shift third-decimal values. Other library
+versions are listed in the paper (Sec. V).
 
 ## License
 
